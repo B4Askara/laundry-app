@@ -1,32 +1,36 @@
+
 @extends('layouts.app')
 
 @section('content')
 
 <style>
     .pelanggan-page {
-        max-width: 1200px;
+        width: 100%;
+        max-width: 1240px;
         margin: 0 auto;
-        padding: 24px 0;
+        padding: 28px 0;
     }
 
+    /* HEADER */
     .pelanggan-header {
         display: flex;
-        align-items: flex-start;
+        align-items: center;
         gap: 14px;
-        margin-bottom: 26px;
+        margin-bottom: 24px;
     }
 
     .pelanggan-back {
-        width: 38px;
-        height: 38px;
+        width: 42px;
+        height: 42px;
         flex-shrink: 0;
         display: flex;
         align-items: center;
         justify-content: center;
         border: 1px solid #e2e8f0;
-        border-radius: 9px;
+        border-radius: 10px;
         background: #fff;
         color: #475569;
+        font-size: 17px;
         text-decoration: none;
         transition: 0.2s;
     }
@@ -34,13 +38,14 @@
     .pelanggan-back:hover {
         background: #f1f5f9;
         color: #2563eb;
+        border-color: #bfdbfe;
     }
 
     .pelanggan-header h2 {
         margin: 0 0 5px;
         color: #172033;
         font-size: 25px;
-        font-weight: 600;
+        font-weight: 700;
     }
 
     .pelanggan-header p {
@@ -49,16 +54,48 @@
         font-size: 14px;
     }
 
+    /* CARD */
     .pelanggan-card {
+        padding: 30px;
         background: #fff;
         border: 1px solid #e2e8f0;
-        border-radius: 12px;
-        padding: 28px;
-        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+        border-radius: 13px;
+        box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+    }
+
+    .pelanggan-card-title {
+        margin-bottom: 24px;
+        padding-bottom: 17px;
+        border-bottom: 1px solid #edf0f5;
+    }
+
+    .pelanggan-card-title h5 {
+        margin: 0 0 5px;
+        color: #172033;
+        font-size: 16px;
+        font-weight: 700;
+    }
+
+    .pelanggan-card-title p {
+        margin: 0;
+        color: #94a3b8;
+        font-size: 13px;
+    }
+
+    /* FORM */
+    .pelanggan-form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
     }
 
     .pelanggan-form-group {
-        margin-bottom: 20px;
+        position: relative;
+        margin-bottom: 21px;
+    }
+
+    .pelanggan-form-group.full-width {
+        grid-column: 1 / -1;
     }
 
     .pelanggan-form-group label {
@@ -66,15 +103,15 @@
         margin-bottom: 8px;
         color: #263449;
         font-size: 14px;
-        font-weight: 500;
+        font-weight: 600;
     }
 
     .pelanggan-form-control {
         width: 100%;
-        min-height: 43px;
-        padding: 10px 13px;
+        min-height: 46px;
+        padding: 11px 14px;
         border: 1px solid #dce2ea;
-        border-radius: 7px;
+        border-radius: 8px;
         background: #fff;
         color: #263449;
         font-family: inherit;
@@ -89,97 +126,93 @@
     }
 
     .pelanggan-form-control::placeholder {
-        color: #94a3b8;
+        color: #a0aec0;
     }
 
     textarea.pelanggan-form-control {
-        min-height: 100px;
+        min-height: 115px;
         resize: vertical;
     }
 
-    .pelanggan-radio-group {
-        display: flex;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 22px;
-        margin: 4px 0 22px;
-    }
-
-    .pelanggan-radio {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        color: #334155;
-        font-size: 14px;
-        cursor: pointer;
-    }
-
-    .pelanggan-radio input {
-        width: 16px;
-        height: 16px;
-        accent-color: #2563eb;
-        cursor: pointer;
-    }
-
-    .pelanggan-search-btn {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        padding: 10px 16px;
-        border: none;
-        border-radius: 7px;
-        background: #2563eb;
-        color: #fff;
-        font-family: inherit;
-        font-size: 13px;
-        font-weight: 500;
-        cursor: pointer;
-        transition: 0.2s;
-    }
-
-    .pelanggan-search-btn:hover {
-        background: #1d4ed8;
-    }
-
-    .pelanggan-footer {
-        display: flex;
-        justify-content: flex-end;
-        margin-top: 28px;
-    }
-
-    .pelanggan-next-btn {
-        display: inline-flex;
-        align-items: center;
-        gap: 9px;
-        padding: 10px 17px;
-        border: none;
-        border-radius: 7px;
-        background: #2563eb;
-        color: #fff;
-        font-family: inherit;
-        font-size: 14px;
-        font-weight: 500;
-        cursor: pointer;
-        transition: 0.2s;
-    }
-
-    .pelanggan-next-btn:hover {
-        background: #1d4ed8;
-    }
-
+    /* SEARCH RESULTS */
     .pelanggan-search-results {
         top: 100%;
         left: 0;
         max-height: 220px;
         overflow-y: auto;
-        box-shadow: 0 5px 15px rgba(15, 23, 42, 0.10);
+        margin-top: 5px;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        background: #fff;
+        box-shadow: 0 8px 20px rgba(15, 23, 42, 0.10);
     }
 
     .pelanggan-search-results .list-group-item {
-        padding: 11px 13px;
+        padding: 12px 14px;
         border-color: #edf0f5;
         font-size: 13px;
         text-align: left;
+    }
+
+    .pelanggan-search-results .list-group-item:hover {
+        background: #eff6ff;
+    }
+
+    /* BUTTON */
+    .pelanggan-actions {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 8px;
+        padding-top: 22px;
+        border-top: 1px solid #edf0f5;
+    }
+
+    .pelanggan-next-btn {
+        min-height: 43px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        padding: 10px 18px;
+        border: none;
+        border-radius: 8px;
+        background: #2563eb;
+        color: #fff;
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        transition: 0.2s;
+    }
+
+    .pelanggan-next-btn:hover {
+        background: #1d4ed8;
+        color: #fff;
+        transform: translateY(-1px);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+        .pelanggan-page {
+            padding: 20px 0;
+        }
+
+        .pelanggan-card {
+            padding: 22px;
+        }
+
+        .pelanggan-form-grid {
+            grid-template-columns: 1fr;
+            gap: 0;
+        }
+
+        .pelanggan-form-group.full-width {
+            grid-column: auto;
+        }
     }
 
     @media (max-width: 600px) {
@@ -187,21 +220,37 @@
             padding: 15px 0;
         }
 
+        .pelanggan-header {
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
         .pelanggan-header h2 {
             font-size: 21px;
         }
 
+        .pelanggan-header p {
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .pelanggan-back {
+            width: 38px;
+            height: 38px;
+        }
+
         .pelanggan-card {
-            padding: 18px;
+            padding: 17px;
+            border-radius: 10px;
         }
 
-        .pelanggan-radio-group {
-            gap: 14px;
+        .pelanggan-actions {
+            flex-direction: column;
+            align-items: stretch;
         }
 
-        .pelanggan-search-btn,
         .pelanggan-next-btn {
-            justify-content: center;
+            width: 100%;
         }
     }
 </style>
@@ -219,134 +268,98 @@
 
         <div>
             <h2>Data Pelanggan</h2>
-            <p>Cari pelanggan yang sudah terdaftar atau masukkan data pelanggan baru.</p>
+            <p>Cari pelanggan melalui nama atau masukkan data pelanggan baru.</p>
         </div>
 
     </div>
 
-
     {{-- FORM PELANGGAN --}}
     <div class="pelanggan-card">
+
+        <div class="pelanggan-card-title">
+            <h5>Informasi Pelanggan</h5>
+            <p>Lengkapi informasi pelanggan sebelum melanjutkan pesanan.</p>
+        </div>
 
         <form action="#" method="POST" id="formPelanggan">
             @csrf
 
             <input type="hidden" id="id_pelanggan" name="id_pelanggan">
 
-            {{-- NAMA PELANGGAN --}}
-            <div class="pelanggan-form-group position-relative">
+            <div class="pelanggan-form-grid">
 
-                <label for="nama">Nama Pelanggan</label>
+                {{-- NAMA PELANGGAN --}}
+                <div class="pelanggan-form-group position-relative">
 
-                <input
-                    type="text"
-                    class="pelanggan-form-control"
-                    id="nama"
-                    name="nama"
-                    placeholder="Masukkan nama pelanggan"
-                    autocomplete="off"
-                    required
-                >
+                    <label for="nama">Nama Pelanggan</label>
 
-                {{-- HASIL PENCARIAN --}}
-                <div
-                    id="hasilPelanggan"
-                    class="list-group position-absolute w-100 pelanggan-search-results"
-                    style="z-index: 1000; display: none;"
-                ></div>
-
-            </div>
-
-
-            {{-- NOMOR HP --}}
-            <div class="pelanggan-form-group">
-
-                <label for="no_hp">No. HP</label>
-
-                <input
-                    type="text"
-                    class="pelanggan-form-control"
-                    id="no_hp"
-                    name="no_hp"
-                    placeholder="Masukkan nomor HP"
-                    required
-                >
-
-            </div>
-
-
-            {{-- ALAMAT --}}
-            <div class="pelanggan-form-group">
-
-                <label for="alamat">Alamat</label>
-
-                <textarea
-                    class="pelanggan-form-control"
-                    id="alamat"
-                    name="alamat"
-                    rows="3"
-                    placeholder="Masukkan alamat pelanggan"
-                    required
-                ></textarea>
-
-            </div>
-
-
-            {{-- PILIH JENIS PELANGGAN --}}
-            <div class="pelanggan-radio-group">
-
-                <label class="pelanggan-radio">
                     <input
-                        type="radio"
-                        name="jenis_pelanggan"
-                        value="lama"
-                        id="pelangganLama"
-                        checked
+                        type="text"
+                        class="pelanggan-form-control"
+                        id="nama"
+                        name="nama"
+                        placeholder="Masukkan nama pelanggan"
+                        autocomplete="off"
+                        required
                     >
-                    Pelanggan Lama
-                </label>
 
-                <label class="pelanggan-radio">
+                    <div
+                        id="hasilPelanggan"
+                        class="list-group position-absolute w-100 pelanggan-search-results"
+                        style="z-index: 1000; display: none;"
+                    ></div>
+
+                </div>
+
+                {{-- NOMOR HP --}}
+                <div class="pelanggan-form-group">
+
+                    <label for="no_hp">Nomor HP</label>
+
                     <input
-                        type="radio"
-                        name="jenis_pelanggan"
-                        value="baru"
-                        id="pelangganBaru"
+                        type="text"
+                        class="pelanggan-form-control"
+                        id="no_hp"
+                        name="no_hp"
+                        placeholder="Masukkan nomor HP"
+                        required
                     >
-                    Pelanggan Baru
-                </label>
+
+                </div>
+
+                {{-- ALAMAT --}}
+                <div class="pelanggan-form-group full-width">
+
+                    <label for="alamat">Alamat</label>
+
+                    <textarea
+                        class="pelanggan-form-control"
+                        id="alamat"
+                        name="alamat"
+                        rows="3"
+                        placeholder="Masukkan alamat pelanggan"
+                        required
+                    ></textarea>
+
+                </div>
 
             </div>
 
-
-            {{-- TOMBOL CARI --}}
-            <button
-                type="button"
-                class="pelanggan-search-btn"
-                id="cariPelangganBtn"
-            >
-                <i class="bi bi-search"></i>
-                Cari Pelanggan
-            </button>
-
-
-            {{-- STEMPEL --}}
             <input
                 type="hidden"
                 id="stempel"
                 value="0"
             >
 
-
             {{-- TOMBOL LANJUT --}}
-            <div class="pelanggan-footer">
+            <div class="pelanggan-actions">
 
                 <button
                     type="submit"
                     class="pelanggan-next-btn"
                 >
                     Selanjutnya
-                    <i class="bi bi-chevron-right"></i>
+                    <i class="bi bi-arrow-right"></i>
                 </button>
 
             </div>
@@ -356,7 +369,6 @@
     </div>
 
 </div>
-
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {
@@ -368,18 +380,10 @@ document.addEventListener('DOMContentLoaded', function () {
     const idPelangganInput = document.getElementById('id_pelanggan');
 
     const hasilPelanggan = document.getElementById('hasilPelanggan');
-    const cariPelangganBtn = document.getElementById('cariPelangganBtn');
-
-    const pelangganLama = document.getElementById('pelangganLama');
-    const pelangganBaru = document.getElementById('pelangganBaru');
 
     let timeout = null;
 
-
-    // ========================================
     // CARI PELANGGAN
-    // ========================================
-
     function cariPelanggan() {
 
         const keyword = namaInput.value.trim();
@@ -437,8 +441,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
                     idPelangganInput.value = pelanggan.id_pelanggan;
 
-                    pelangganLama.checked = true;
-
                     hasilPelanggan.style.display = 'none';
                     hasilPelanggan.innerHTML = '';
 
@@ -457,11 +459,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     }
 
-
-    // ========================================
     // AUTOCOMPLETE NAMA
-    // ========================================
-
     namaInput.addEventListener('input', function () {
 
         const keyword = this.value.trim();
@@ -473,7 +471,7 @@ document.addEventListener('DOMContentLoaded', function () {
             stempelInput.value = 0;
         }
 
-        if (pelangganBaru.checked || keyword.length === 0) {
+        if (keyword.length === 0) {
             hasilPelanggan.style.display = 'none';
             hasilPelanggan.innerHTML = '';
             return;
@@ -483,65 +481,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
     });
 
-
-    // ========================================
-    // TOMBOL CARI PELANGGAN
-    // ========================================
-
-    cariPelangganBtn.addEventListener('click', function () {
-
-        if (pelangganBaru.checked) {
-            alert('Pilih Pelanggan Lama untuk mencari pelanggan terdaftar.');
-            return;
-        }
-
-        cariPelanggan();
-
-    });
-
-
-    // ========================================
-    // PILIH PELANGGAN BARU
-    // ========================================
-
-    pelangganBaru.addEventListener('change', function () {
-
-        if (this.checked) {
-
-            idPelangganInput.value = '';
-            stempelInput.value = 0;
-
-            hasilPelanggan.innerHTML = '';
-            hasilPelanggan.style.display = 'none';
-
-        }
-
-    });
-
-
-    // ========================================
-    // PILIH PELANGGAN LAMA
-    // ========================================
-
-    pelangganLama.addEventListener('change', function () {
-
-        if (this.checked && namaInput.value.trim() !== '') {
-            cariPelanggan();
-        }
-
-    });
-
-
-    // ========================================
     // TUTUP HASIL PENCARIAN
-    // ========================================
-
     document.addEventListener('click', function (event) {
 
         if (
             !namaInput.contains(event.target) &&
-            !hasilPelanggan.contains(event.target) &&
-            !cariPelangganBtn.contains(event.target)
+            !hasilPelanggan.contains(event.target)
         ) {
             hasilPelanggan.style.display = 'none';
         }
