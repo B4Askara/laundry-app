@@ -19,6 +19,7 @@ class Pengaturan extends Model
         'nomor_rekening',
         'nama_pemilik_rekening',
         'qris_image',
+        'ongkir',
     ];
 
     public function laundry(): BelongsTo

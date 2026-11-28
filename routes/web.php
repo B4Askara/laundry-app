@@ -51,6 +51,10 @@ Route::resource('pelanggan', PelangganController::class)
 Route::resource('layanan', LayananController::class)
     ->middleware('auth');
 
+Route::put('/layanan/ongkir', [LayananController::class, 'updateOngkir'])
+    ->name('layanan.ongkir.update')
+    ->middleware('auth');
+
 // =========================================
 // ALUR PEMESANAN
 // =========================================

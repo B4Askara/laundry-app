@@ -1,3 +1,4 @@
+
 @extends('layouts.app')
 
 @section('content')
@@ -17,8 +18,21 @@
         </div>
     @endif
 
-    <div class="card">
+    @if($errors->any())
+        <div class="alert alert-danger">
+            <ul class="mb-0">
+                @foreach($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
+    {{-- TABEL DATA LAYANAN --}}
+    <div class="card mb-4">
         <div class="card-body">
+
+            <h5 class="fw-bold mb-3">Daftar Layanan</h5>
 
             <div class="table-responsive">
                 <table class="table table-bordered table-striped">
@@ -83,7 +97,78 @@
                             </tr>
                         @endforelse
                     </tbody>
+                </table>
+            </div>
 
+        </div>
+    </div>
+
+    {{-- TABEL BIAYA PENGAMBILAN --}}
+    <div class="card">
+        <div class="card-body">
+
+            <div class="mb-3">
+                <h5 class="fw-bold mb-1">Biaya Pengambilan</h5>
+                <p class="text-muted mb-0">
+                    Atur biaya tambahan untuk pengantaran pesanan pelanggan.
+                </p>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped align-middle">
+                    <thead>
+                        <tr>
+                            <th width="70">No</th>
+                            <th>Metode Pengambilan</th>
+                            <th>Biaya</th>
+                            <th width="130">Aksi</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>Ambil Sendiri</td>
+                            <td>Rp 0</td>
+                            <td>
+                                <span class="badge bg-secondary">Tetap</span>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>2</td>
+                            <td>Diantar</td>
+
+                            <td colspan="2">
+                                <form action="{{ route('layanan.ongkir.update') }}"
+                                      method="POST"
+                                      class="d-flex flex-wrap gap-2 align-items-center">
+
+                                    @csrf
+                                    @method('PUT')
+
+                                    <div class="input-group" style="max-width: 250px;">
+                                        <span class="input-group-text">Rp</span>
+
+                                        <input type="number"
+                                               name="ongkir"
+                                               class="form-control"
+                                               value="{{ old('ongkir', $pengaturan->ongkir) }}"
+                                               min="0"
+                                               max="99999999"
+                                               step="1"
+                                               required>
+                                    </div>
+
+                                    <button type="submit" class="btn btn-primary btn-sm">
+                                        <i class="bi bi-save"></i>
+                                        Simpan
+                                    </button>
+
+                                </form>
+                            </td>
+                        </tr>
+                    </tbody>
                 </table>
             </div>
 

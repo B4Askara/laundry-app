@@ -646,11 +646,13 @@ class PemesananController extends Controller
     }
 
     /**
-     * Daftar pesanan milik laundry sendiri.
-     */
+    * Daftar pesanan bulan berjalan milik laundry sendiri.
+    */
     public function index()
     {
         $pemesanans = Pemesanan::where('laundry_id', $this->laundryId())
+            ->whereMonth('tanggal', now()->month)
+            ->whereYear('tanggal', now()->year)
             ->with([
                 'pelanggan',
                 'layanan',
@@ -662,8 +664,8 @@ class PemesananController extends Controller
             ->latest()
             ->get();
 
-        return view('pemesanan.index', compact('pemesanans'));
-    }
+    return view('pemesanan.index', compact('pemesanans'));
+}
 
     /**
      * Form tambah pesanan.

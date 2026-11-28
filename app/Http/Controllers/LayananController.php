@@ -5,12 +5,10 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Layanan;
+use App\Models\Pengaturan;
 
 class LayananController extends Controller
 {
-    /**
-     * Mengambil ID laundry akun yang sedang login.
-     */
     private function laundryId(): int
     {
         $laundryId = Auth::user()->laundry_id;
@@ -20,29 +18,56 @@ class LayananController extends Controller
         return (int) $laundryId;
     }
 
-    /**
-     * Menampilkan layanan milik laundry sendiri.
-     */
     public function index()
     {
-        $layanans = Layanan::where('laundry_id', $this->laundryId())
+        $laundryId = $this->laundryId();
+
+        $layanans = Layanan::where('laundry_id', $laundryId)
             ->orderBy('nama_layanan')
             ->get();
 
-        return view('layanan.index', compact('layanans'));
+        $user = Auth::user();
+
+        $pengaturan = Pengaturan::firstOrCreate(
+            ['laundry_id' => $laundryId],
+            [
+                'nama_laundry' => $user->laundry?->nama_laundry
+                    ?? 'Laundry Saya',
+                'ongkir' => 5000,
+            ]
+        );
+
+        return view('layanan.index', compact(
+            'layanans',
+            'pengaturan'
+        ));
     }
 
-    /**
-     * Menampilkan form tambah layanan.
-     */
+    public function updateOngkir(Request $request)
+    {
+        $request->validate([
+            'ongkir' => ['required', 'numeric', 'min:0', 'max:99999999'],
+        ]);
+
+        $pengaturan = Pengaturan::where(
+            'laundry_id',
+            $this->laundryId()
+        )->firstOrFail();
+
+        $pengaturan->update([
+            'ongkir' => $request->ongkir,
+        ]);
+
+        return redirect()
+            ->route('layanan.index')
+            ->with('success', 'Biaya pengantaran berhasil diperbarui.');
+    }
+
     public function create()
     {
         return view('layanan.create');
     }
 
-    /**
-     * Menyimpan layanan baru ke laundry sendiri.
-     */
     public function store(Request $request)
     {
         $request->validate([
@@ -60,14 +85,10 @@ class LayananController extends Controller
             'satuan' => $request->satuan,
         ]);
 
-        return redirect()
-            ->route('layanan.index')
+        return redirect()->route('layanan.index')
             ->with('success', 'Data layanan berhasil ditambahkan.');
     }
 
-    /**
-     * Menampilkan detail layanan milik laundry sendiri.
-     */
     public function show(string $id)
     {
         $layanan = Layanan::where('laundry_id', $this->laundryId())
@@ -77,9 +98,6 @@ class LayananController extends Controller
         return view('layanan.show', compact('layanan'));
     }
 
-    /**
-     * Menampilkan form edit layanan milik laundry sendiri.
-     */
     public function edit(string $id)
     {
         $layanan = Layanan::where('laundry_id', $this->laundryId())
@@ -89,9 +107,6 @@ class LayananController extends Controller
         return view('layanan.edit', compact('layanan'));
     }
 
-    /**
-     * Memperbarui layanan milik laundry sendiri.
-     */
     public function update(Request $request, string $id)
     {
         $request->validate([
@@ -112,14 +127,10 @@ class LayananController extends Controller
             'satuan' => $request->satuan,
         ]);
 
-        return redirect()
-            ->route('layanan.index')
+        return redirect()->route('layanan.index')
             ->with('success', 'Layanan berhasil diperbarui.');
     }
 
-    /**
-     * Menghapus layanan milik laundry sendiri.
-     */
     public function destroy(string $id)
     {
         $layanan = Layanan::where('laundry_id', $this->laundryId())
@@ -128,8 +139,7 @@ class LayananController extends Controller
 
         $layanan->delete();
 
-        return redirect()
-            ->route('layanan.index')
+        return redirect()->route('layanan.index')
             ->with('success', 'Layanan berhasil dihapus.');
     }
 }
