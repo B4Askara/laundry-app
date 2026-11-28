@@ -48,12 +48,13 @@ Route::resource('pelanggan', PelangganController::class)
 // DATA LAYANAN
 // =========================================
 
-Route::resource('layanan', LayananController::class)
-    ->middleware('auth');
-
+// Route khusus ongkir harus diletakkan sebelum resource layanan
 Route::put('/layanan/ongkir', [LayananController::class, 'updateOngkir'])
     ->name('layanan.ongkir.update')
     ->middleware('auth');
+
+// Resource layanan
+Route::resource('layanan', LayananController::class)->middleware('auth');
 
 // =========================================
 // ALUR PEMESANAN
